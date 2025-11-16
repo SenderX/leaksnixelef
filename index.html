@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>leaksnixe</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background-image: url('https://cdn.ksyru0-fusion.fds.api.mi-img.com/middle.community.micommunityru.bkt/667e0be3cc48142f7017e86c9a4fc837');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    padding-top: 6%;
+    position: relative; 
+    overflow: hidden; 
+  }
+  .avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid white;
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .buttons {
+    margin-top: 40px; 
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .btn {
+    padding: 10px 20px;
+    background-color: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+  }
+  .btn:hover {
+    background-color: #f0f0f0;
+  }
+
+  .volume-control {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.8);
+    padding: 8px;
+    border-radius: 8px;
+  }
+  #playButton {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+  }
+  #playButton:hover {
+    background-color: #f0f0f0;
+  }
+</style>
+</head>
+<body>
+
+<div class="avatar">
+  <img src="https://i.pinimg.com/originals/34/0e/c2/340ec2d62a6d90d765d69f82421daff7.jpg" alt="Аватарка" />
+</div>
+<div class="buttons">
+  <a class="btn" href="https://t.me/yexzm" target="_blank">контакты</a>
+  <a class="btn" href="https://t.me/otzivieboy" target="_blank">отзывы</a>
+  <a class="btn" href="https://t.me/h9ast/3" target="_blank">био</a>
+</div>
+
+<button id="playButton">play music</button>
+
+<audio id="background-music" src="https://rus.hitmotop.com/get/music/20230620/Rebzyyx_-_Im_so_crazy_for_you_3_76175319.mp3" loop></audio>
+
+<div class="volume-control">
+  <label for="volumeRange">🔊</label>
+  <input type="range" id="volumeRange" min="0" max="1" step="0.01" value="0.5" />
+</div>
+
+<script>
+  const audio = document.getElementById('background-music');
+  const volumeRange = document.getElementById('volumeRange');
+  const playButton = document.getElementById('playButton');
+
+  audio.volume = volumeRange.value;
+
+  volumeRange.addEventListener('input', () => {
+    audio.volume = volumeRange.value;
+  });
+
+  let isPlaying = false;
+
+  playButton.addEventListener('click', () => {
+    if (!isPlaying) {
+      audio.play();
+      isPlaying = true;
+      playButton.textContent = 'stop music';
+    } else {
+      audio.pause();
+      audio.currentTime = 0; 
+      isPlaying = false;
+      playButton.textContent = 'play music';
+    }
+  });
+</script>
+
+</body>
+</html>
